@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover useful free AI tools for writing, design, video, research, and everyday work.">
+<title>FreeToolRadar — Find your next free tool</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--line:#20334c;--text:#eef5ff;--muted:#9db0c8;--teal:#48e0c1;--blue:#79a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#153b4a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:26px 20px 60px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;font-size:1.15rem;letter-spacing:-.4px}.brand span{color:var(--teal)}.tag{color:var(--muted);font-size:.86rem}
+.hero{padding:62px 0 34px;max-width:720px}.eyebrow{color:var(--teal);font-weight:750;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(2.3rem,7vw,4.3rem);line-height:1.04;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--teal)}.hero p{color:var(--muted);font-size:1.08rem;max-width:600px}
+.search{display:flex;gap:10px;margin:26px 0 16px}.search input{flex:1;min-width:0;background:#0d1a2b;border:1px solid var(--line);border-radius:12px;padding:15px;color:var(--text);font-size:1rem}.search input:focus{outline:2px solid var(--teal)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 28px}.filters button{border:1px solid var(--line);background:#0d1a2b;color:var(--muted);padding:8px 13px;border-radius:999px;cursor:pointer}.filters button.active,.filters button:hover{background:#123b3a;border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.tool{background:linear-gradient(145deg,#13233a,#0e192a);border:1px solid var(--line);border-radius:16px;padding:19px;display:flex;flex-direction:column;min-height:205px}.tool-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.emoji{font-size:1.55rem}.category{font-size:.72rem;color:var(--teal);border:1px solid #28504f;padding:3px 8px;border-radius:999px}.tool h2{font-size:1.08rem;margin:13px 0 5px}.tool p{color:var(--muted);font-size:.9rem;margin:0 0 18px}.tool a{margin-top:auto;color:var(--teal);font-weight:700;text-decoration:none}.tool a:hover{text-decoration:underline}.empty{color:var(--muted);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:.82rem}footer a{color:var(--teal)}.note{background:#102538;border:1px solid #24445a;padding:13px 15px;border-radius:12px;color:var(--muted);font-size:.84rem;margin-top:26px}
+@media(max-width:560px){.wrap{padding:20px 15px 45px}.hero{padding-top:48px}.search{margin-top:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><div class="brand">FreeTool<span>Radar</span> ✦</div><div class="tag">Useful tools. Less digging.</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Your shortcut to useful free tools</div>
+<h1>Find the right tool.<br><span>Keep more money.</span></h1>
+<p>Explore helpful AI and creator tools with free plans. Search by name or browse a category to find something useful for your next project.</p>
+<div class="search"><input id="search" type="search" placeholder="Search tools, tasks, or categories…" aria-label="Search tools"></div>
+</section>
+<div class="filters" id="filters" aria-label="Filter tools"></div>
+<section class="grid" id="grid" aria-live="polite"></section>
+<div class="note"><strong>Quick heads-up:</strong> “Free” plans can have usage limits, paid upgrades, or change over time. Check each provider’s current terms before signing up. FreeToolRadar is an independent directory and is not affiliated with the tools listed.</div>
+</main>
+<footer>© <span id="year"></span> FreeToolRadar · Built to help people discover useful tools. Tool names and services belong to their respective owners.</footer>
+</div>
+<script>
+const tools = [
+{name:"ChatGPT",cat:"Writing",icon:"✦",desc:"Ask questions, brainstorm, write, and learn with an AI assistant.",url:"https://chatgpt.com/"},
+{name:"Google Gemini",cat:"Writing",icon:"✧",desc:"An AI assistant for ideas, explanations, and everyday tasks.",url:"https://gemini.google.com/"},
+{name:"Claude",cat:"Writing",icon:"✳",desc:"An AI assistant for writing, analysis, and working through ideas.",url:"https://claude.ai/"},
+{name:"Canva",cat:"Design",icon:"🎨",desc:"Create social posts, presentations, flyers, and simple graphics.",url:"https://www.canva.com/"},
+{name:"Adobe Express",cat:"Design",icon:"🖌️",desc:"Make quick graphics, social content, and simple videos.",url:"https://www.adobe.com/express/"},
+{name:"Photopea",cat:"Design",icon:"🖼️",desc:"Edit images in your browser with a Photoshop-style editor.",url:"https://www.photopea.com/"},
+{name:"CapCut",cat:"Video",icon:"🎬",desc:"Edit short videos with mobile and browser editing tools.",url:"https://www.capcut.com/"},
+{name:"Clipchamp",cat:"Video",icon:"📹",desc:"A browser-based video editor for quick projects.",url:"https://clipchamp.com/"},
+{name:"Pexels",cat:"Video",icon:"📷",desc:"Find free stock photos and videos for creative projects.",url:"https://www.pexels.com/"},
+{name:"Perplexity",cat:"Research",icon:"🔎",desc:"Explore questions and discover sources on the web.",url:"https://www.perplexity.ai/"},
+{name:"Google Trends",cat:"Research",icon:"📈",desc:"Explore what people are searching for over time.",url:"https://trends.google.com/"},
+{name:"Remove.bg",cat:"Design",icon:"✂️",desc:"Remove image backgrounds with a limited free option.",url:"https://www.remove.bg/"}
+];
+const cats=["All","Writing","Design","Video","Research"];
+let active="All";
+const grid=document.getElementById("grid"), filters=document.getElementById("filters"), search=document.getElementById("search");
+function renderFilters(){filters.innerHTML="";cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c===active?"active":"";b.onclick=()=>{active=c;renderFilters();render()};filters.appendChild(b)})}
+function render(){const q=search.value.trim().toLowerCase();const shown=tools.filter(t=>(active==="All"||t.cat===active)&&[t.name,t.cat,t.desc].join(" ").toLowerCase().includes(q));grid.innerHTML="";if(!shown.length){grid.innerHTML='<div class="empty">No matches yet. Try another search or category.</div>';return}shown.forEach(t=>{const card=document.createElement("article");card.className="tool";const top=document.createElement("div");top.className="tool-top";top.innerHTML=`<span class="emoji">${t.icon}</span><span class="category">${t.cat}</span>`;const h=document.createElement("h2");h.textContent=t.name;const p=document.createElement("p");p.textContent=t.desc;const a=document.createElement("a");a.href=t.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Visit website ↗";card.append(top,h,p,a);grid.appendChild(card)})}
+search.addEventListener("input",render);document.getElementById("year").textContent=new Date().getFullYear();renderFilters();render();
+</script>
+</body>
+</html>
