@@ -38,20 +38,40 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 </footer>
 </div>
 <script>
+
 const tools = [
 {name:"ChatGPT",cat:"Writing",icon:"✦",desc:"Ask questions, brainstorm, write, and learn with an AI assistant.",url:"https://chatgpt.com/"},
 {name:"Google Gemini",cat:"Writing",icon:"✧",desc:"An AI assistant for ideas, explanations, and everyday tasks.",url:"https://gemini.google.com/"},
 {name:"Claude",cat:"Writing",icon:"✳",desc:"An AI assistant for writing, analysis, and working through ideas.",url:"https://claude.ai/"},
+{name:"LanguageTool",cat:"Writing",icon:"✍️",desc:"Check spelling, grammar, and writing style with a free basic plan.",url:"https://languagetool.org/"},
+{name:"Hemingway Editor",cat:"Writing",icon:"📝",desc:"Make writing clearer and easier to read with its free online editor.",url:"https://hemingwayapp.com/"},
+{name:"Google Docs",cat:"Writing",icon:"📄",desc:"Create and edit documents online with a free Google account.",url:"https://docs.google.com/"},
+{name:"DeepL Write",cat:"Writing",icon:"🌐",desc:"Improve wording, grammar, and tone with limited free access.",url:"https://www.deepl.com/write"},
 {name:"Canva",cat:"Design",icon:"🎨",desc:"Create social posts, presentations, flyers, and simple graphics.",url:"https://www.canva.com/"},
 {name:"Adobe Express",cat:"Design",icon:"🖌️",desc:"Make quick graphics, social content, and simple videos.",url:"https://www.adobe.com/express/"},
 {name:"Photopea",cat:"Design",icon:"🖼️",desc:"Edit images in your browser with a Photoshop-style editor.",url:"https://www.photopea.com/"},
+{name:"Remove.bg",cat:"Design",icon:"✂️",desc:"Remove image backgrounds with a limited free option.",url:"https://www.remove.bg/"},
+{name:"Figma",cat:"Design",icon:"🎯",desc:"Design interfaces and collaborate with a free starter plan.",url:"https://www.figma.com/"},
+{name:"Pixlr",cat:"Design",icon:"🪄",desc:"Edit photos and create designs with limited free access.",url:"https://pixlr.com/"},
+{name:"Unsplash",cat:"Design",icon:"📸",desc:"Discover free high-quality photographs for creative projects.",url:"https://unsplash.com/"},
+{name:"Microsoft Designer",cat:"Design",icon:"✨",desc:"Create graphics and designs with Microsoft's AI design tools.",url:"https://designer.microsoft.com/"},
 {name:"CapCut",cat:"Video",icon:"🎬",desc:"Edit short videos with mobile and browser editing tools.",url:"https://www.capcut.com/"},
 {name:"Clipchamp",cat:"Video",icon:"📹",desc:"A browser-based video editor for quick projects.",url:"https://clipchamp.com/"},
-{name:"Pexels",cat:"Video",icon:"📷",desc:"Find free stock photos and videos for creative projects.",url:"https://www.pexels.com/"},
+{name:"Pexels",cat:"Video",icon:"🎞️",desc:"Find free stock photos and videos for creative projects.",url:"https://www.pexels.com/"},
+{name:"OBS Studio",cat:"Video",icon:"📺",desc:"Free open-source software for recording and live streaming.",url:"https://obsproject.com/"},
+{name:"DaVinci Resolve",cat:"Video",icon:"🎥",desc:"Professional video editing with a capable free version.",url:"https://www.blackmagicdesign.com/products/davinciresolve"},
+{name:"HandBrake",cat:"Video",icon:"🔧",desc:"Free open-source software for converting video files.",url:"https://handbrake.fr/"},
+{name:"Mixkit",cat:"Video",icon:"🎬",desc:"Find free stock video clips, music, and creative assets.",url:"https://mixkit.co/"},
 {name:"Perplexity",cat:"Research",icon:"🔎",desc:"Explore questions and discover sources on the web.",url:"https://www.perplexity.ai/"},
 {name:"Google Trends",cat:"Research",icon:"📈",desc:"Explore what people are searching for over time.",url:"https://trends.google.com/"},
-{name:"Remove.bg",cat:"Design",icon:"✂️",desc:"Remove image backgrounds with a limited free option.",url:"https://www.remove.bg/"}
+{name:"Google Scholar",cat:"Research",icon:"🎓",desc:"Search scholarly articles and academic research.",url:"https://scholar.google.com/"},
+{name:"Semantic Scholar",cat:"Research",icon:"📚",desc:"Discover scientific papers and research for free.",url:"https://www.semanticscholar.org/"},
+{name:"NotebookLM",cat:"Research",icon:"📓",desc:"Explore and summarize your own sources with Google's AI notebook.",url:"https://notebooklm.google.com/"},
+{name:"Zotero",cat:"Research",icon:"🗂️",desc:"Collect, organize, and cite research with free tools.",url:"https://www.zotero.org/"},
+{name:"WolframAlpha",cat:"Research",icon:"🧮",desc:"Get computational answers and explore mathematical questions.",url:"https://www.wolframalpha.com/"},
+{name:"Khan Academy",cat:"Research",icon:"📖",desc:"Learn subjects like math, science, and computing for free.",url:"https://www.khanacademy.org/"}
 ];
+
 const cats=["All","Writing","Design","Video","Research"];
 let active="All";
 const grid=document.getElementById("grid"), filters=document.getElementById("filters"), search=document.getElementById("search");
